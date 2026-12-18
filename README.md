@@ -16,6 +16,19 @@ A MERN appointment booking and live queue management application for clinics, sa
 - Node.js, Express, MongoDB, Mongoose
 - JWT and bcryptjs
 
+## Application Architecture
+
+QueueWise follows a client-server architecture.
+
+- Frontend: React and Vite provide the user interface.
+- Backend: Node.js and Express handle business logic and REST APIs.
+- Database: MongoDB stores users, services, and appointments.
+- Authentication: JWT manages user sessions and role-based access.
+
+### Request Flow
+
+React Frontend → Express REST API → Authentication
+Middleware → Controllers → Mongoose Models → MongoDB
 ## Requirements
 
 - Node.js 20.19+ (recommended for current Vite/Mongoose releases)
@@ -32,6 +45,20 @@ A MERN appointment booking and live queue management application for clinics, sa
 Alternatively, after configuring `server/.env`, install root dependencies once with `npm install` and run `npm run dev` from the QueueWise workspace root to launch both the API and frontend together. Use `Ctrl+C` to stop both.
 
 The API seeds General consultation, Dental consultation, and Health checkup services when it starts. New public registrations always receive the customer role; create staff accounts through Admin → Team & customers.
+
+## Testing
+
+The following workflows were tested manually:
+
+- Customer registration and login.
+- Appointment booking and cancellation.
+- Automatic token generation.
+- Queue position tracking.
+- Staff call-next functionality.
+- Appointment completion and skipping.
+- Admin service and user management.
+- Role-based access restrictions.
+- Invalid input and authentication error handling.
 
 ## API overview
 
@@ -50,3 +77,34 @@ Tokens increment atomically per service and UTC date key. The unique compound in
 ## Deployment notes
 
 Set `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, and `PORT` on the API host. Set `VITE_API_URL` to the deployed API base URL on the frontend build. Never commit real environment files or credentials.
+## Code0 Usage
+
+Code0 was used as an AI-assisted development and code review tool to analyze the QueueWise application and support quality improvements.
+
+The following activities were performed using Code0:
+
+### 1. Project Architecture Review
+- **Activity:** Reviewed the existing MERN project structure and application architecture.
+- **Code0 Assistance:** Analyzed the separation between frontend, backend, routes, controllers, models, and database configuration.
+- **Independent Verification:** Manually inspected the project folders and verified the connections between the frontend, backend, and MongoDB.
+- **Outcome:** Improved understanding and documentation of the application's architecture.
+
+### 2. Backend API and Security Review
+- **Activity:** Reviewed authentication, appointment, and queue management APIs.
+- **Code0 Assistance:** Examined JWT authentication, role-based authorization, request validation, and error-handling logic.
+- **Independent Verification:** Checked the relevant Express routes, middleware, controllers, and API responses.
+- **Outcome:** Identified areas for improving API reliability and security.
+
+### 3. Frontend Code Review
+- **Activity:** Reviewed the React frontend and its integration with backend APIs.
+- **Code0 Assistance:** Analyzed component organization, routing, dashboard structure, and API integration.
+- **Independent Verification:** Manually navigated the customer, staff, and admin workflows.
+- **Outcome:** Improved understanding of frontend structure and user workflow consistency.
+
+### 4. Testing and Edge-Case Analysis
+- **Activity:** Reviewed important application workflows and potential edge cases.
+- **Code0 Assistance:** Suggested test scenarios for appointment booking, token generation, cancellations, and queue operations.
+- **Independent Verification:** Checked the suggested scenarios against the application's actual behavior.
+- **Outcome:** Created a more systematic approach to validating the application's functionality.
+
+**Note:** Code0 was used as an assistance and review tool. All suggestions were evaluated, and application behavior was independently verified before being considered.
